@@ -1,88 +1,134 @@
 # 🚆 KHOJ – Railway Passenger Safety & Assistance System
 
-KHOJ is a web-based platform designed to make railway journeys safer and more convenient by providing passengers with support for **Lost & Found items, Medical Emergencies, and Women's Safety**.
+KHOJ is a web-based Railway Passenger Safety and Assistance System developed using Python and Django. It aims to provide a common platform for railway passengers to seek assistance with lost belongings, medical emergencies, and women's safety concerns.
 
-The system connects passengers with volunteers and enables complaints to be submitted, assigned, tracked, and resolved efficiently.
-
-## 🌟 Features
-
-- 🔎 **Lost & Found Assistance** – Report and track lost belongings.
-- 🚑 **Medical Assistance** – Request help during medical emergencies.
-- 🛡️ **Women's Safety** – Get assistance during unsafe situations.
-- 👥 **Volunteer Support** – Connect passengers with available volunteers.
-- 📍 **Location-Based Assistance** – Helps identify suitable nearby support.
-- 📋 **Complaint Management** – Submit and track complaints.
-- 🔐 **Role-Based Access** – Different access for passengers, volunteers, and administrators.
-- 📊 **Complaint Tracking** – Monitor the status of requests from submission to resolution.
-
-## 🛠️ Technologies Used
-
-- **Frontend:** Streamlit
-- **Backend:** Python / Flask
-- **Database:** MySQL
-- **Authentication:** Role-Based Authentication
-- **Security:** Password Encryption
-- **Programming Language:** Python
-
-## ⚙️ System Workflow
-
-1. Passenger registers/logs into the system.
-2. Passenger selects the required assistance:
-   - Lost & Found
-   - Medical Emergency
-   - Women's Safety
-3. Passenger submits the required details and location.
-4. The system identifies suitable volunteer support.
-5. Volunteer accepts and handles the request.
-6. Passenger can track the complaint status.
-7. The request is updated until it is resolved.
-
-## 👥 User Roles
-
-### Passenger
-- Register and login
-- Submit assistance requests
-- Report lost items
-- Request medical/safety assistance
-- Track complaint status
-
-### Volunteer
-- View assigned requests
-- Accept assistance requests
-- Help passengers
-- Update request status
-
-### Administrator
-- Manage users and volunteers
-- Monitor complaints
-- Track request progress
-- Manage the overall system
+The system is designed around three user roles: Passengers, Volunteers, and Administrators.
 
 ## 🎯 Problem Statement
 
-Railway passengers may face problems such as losing belongings, medical emergencies, or safety concerns. Traditional reporting processes can be slow and difficult to track.
+Railway passengers may face several difficulties during their journeys, including:
+- Losing personal belongings.
+- Facing medical emergencies.
+- Experiencing safety concerns while travelling.
+- Finding the right person to contact for assistance.
 
-KHOJ provides a centralized digital platform to make reporting, volunteer assistance, and complaint tracking more organized and efficient.
+KHOJ aims to simplify these situations through a centralized digital assistance and complaint management platform.
 
-## 💡 Future Enhancements
+## ✨ Key Features
 
-- 🤖 AI-based lost-item recognition
-- 📍 Real-time GPS volunteer tracking
-- 📱 Mobile application
-- 🔔 SMS and email notifications
-- 💬 Real-time passenger-volunteer chat
-- 🧠 AI-powered emergency assistance
-- 🚆 Integration with railway services and APIs
+### 1. Lost & Found Assistance
+- Submit complaints about lost belongings.
+- Provide item descriptions and journey details.
+- Maintain complaint information for further processing.
 
-## 📌 Project Purpose
+### 2. Medical Assistance
+- Submit medical assistance requests.
+- Provide train, compartment, seat, and symptom details.
+- Maintain medical request information.
 
-KHOJ aims to use technology to improve **passenger safety, accessibility, and assistance** during railway travel.
+### 3. Women's Safety
+- Provide a dedicated assistance category for women's safety concerns.
+- Enable passengers to report safety-related issues.
 
----
+### 4. Passenger Management
+- Maintain passenger information.
+- Associate passenger details with assistance requests.
 
-### 👩‍💻 Developed By
+### 5. Volunteer Support
+- Designed to connect passengers with volunteers.
+- Supports the assistance-request workflow.
 
-**Ragi Harshitha**
+### 6. Administrator Management
+- Designed to support user and complaint management.
+- Monitor passenger assistance requests.
 
-B.Tech – Information Technology  
-Sri Indu College of Engineering and Technology, Hyderabad
+### 7. User Authentication
+- User authentication and role-based access.
+- Password security using bcrypt.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Django 5.1.6 |
+| Database | SQLite database file included; MySQL schema also provided |
+| Database Connectivity | PyMySQL |
+| Authentication Security | bcrypt |
+| Computer Vision | OpenCV |
+| Deep Learning | PyTorch, Torchvision |
+| Object Detection | Ultralytics YOLO |
+| Data Processing | NumPy, Pandas |
+| Data Visualization | Matplotlib, Seaborn |
+
+## 🏗️ Project Architecture
+
+The project follows a Django-based web application structure.
+
+- **Frontend:** User-facing web interface.
+- **Backend:** Python and Django application logic.
+- **Database:** Stores user, passenger, lost-item complaint, and medical information.
+- **Computer Vision Libraries:** OpenCV and YOLO dependencies are included for image-processing and object-detection capabilities.
+
+## 📂 Repository Structure
+
+```text
+khoj-for-railway-passengers/
+│
+├── Data/
+│
+├── Khoj/
+│   └── Django project configuration
+│
+├── KhojApp/
+│   └── Django application
+│
+├── key/
+│
+├── model/
+│   └── Model-related files
+│
+├── testImages/
+│
+├── DatasetLink.txt
+├── README.md
+├── SCREENS.docx
+├── database.txt
+├── db.sqlite3
+├── manage.py
+├── requirements.txt
+└── runServer.bat
+```
+
+## 🗄️ Database Design
+
+The provided MySQL schema defines the following tables:
+
+| Table | Purpose |
+|---|---|
+| users | Stores user details and user roles |
+| addpassenger | Stores passenger journey details |
+| lostcomplaint | Stores lost-item complaint information |
+| medical | Stores medical assistance details |
+
+The `lostcomplaint` table references the `users` table through the username field.
+
+## 🔄 System Workflow
+
+1. Passenger accesses the application.
+2. Passenger selects the required assistance category.
+3. Relevant passenger, journey, and complaint details are entered.
+4. The application processes the submitted information.
+5. Complaint information is maintained for further handling.
+6. The assistance workflow supports tracking and resolution.
+
+## 🔐 Security
+
+- User authentication.
+- Password hashing using bcrypt.
+- Role-based access control.
+- Database-backed user information.
+
+## 🚀 Future Enhancements
+
+- AI
