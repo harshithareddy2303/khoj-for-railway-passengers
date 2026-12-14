@@ -1,134 +1,238 @@
-# 🚆 KHOJ – Railway Passenger Safety & Assistance System
+🚆 KHOJ – A Lost & Found and Safety Assistance System for Railway Passengers
 
-KHOJ is a web-based Railway Passenger Safety and Assistance System developed using Python and Django. It aims to provide a common platform for railway passengers to seek assistance with lost belongings, medical emergencies, and women's safety concerns.
+KHOJ is a web-based railway passenger assistance platform designed to make train journeys safer, easier, and more convenient. It provides a centralized solution for lost belongings, medical emergencies, and passenger safety through three role-based modules: Admin, Passenger, and Volunteer.
 
-The system is designed around three user roles: Passengers, Volunteers, and Administrators.
+The platform also includes an intelligent object detection feature to help volunteers identify lost items using uploaded images or webcam input.
 
-## 🎯 Problem Statement
+🌟 Key Features
 
-Railway passengers may face several difficulties during their journeys, including:
-- Losing personal belongings.
-- Facing medical emergencies.
-- Experiencing safety concerns while travelling.
-- Finding the right person to contact for assistance.
+1. Admin / Railway Employee Module
 
-KHOJ aims to simplify these situations through a centralized digital assistance and complaint management platform.
+- Secure admin login.
+- Manage passenger details.
+- Register and manage volunteers.
+- Generate passenger tickets.
+- View and monitor complaints.
+- Check medical assistance requests.
+- Monitor overall system activities.
 
-## ✨ Key Features
+2. Passenger Module
 
-### 1. Lost & Found Assistance
-- Submit complaints about lost belongings.
-- Provide item descriptions and journey details.
-- Maintain complaint information for further processing.
+- User registration and secure login.
+- Raise Lost & Found complaints.
+- Submit lost item descriptions.
+- Request medical assistance during travel.
+- Search for co-passengers travelling on the same date and in the same compartment.
+- View available co-passenger details, including contact information.
+- Track complaint status.
 
-### 2. Medical Assistance
-- Submit medical assistance requests.
-- Provide train, compartment, seat, and symptom details.
-- Maintain medical request information.
+3. Volunteer Module
 
-### 3. Women's Safety
-- Provide a dedicated assistance category for women's safety concerns.
-- Enable passengers to report safety-related issues.
+- Secure volunteer login.
+- View passenger complaints.
+- View medical assistance requests.
+- Assist passengers during emergencies.
+- Upload images for lost-item detection.
+- Use webcam input for real-time object detection.
+- Verify detected objects against lost-item complaints.
+- Update complaint status after verification.
 
-### 4. Passenger Management
-- Maintain passenger information.
-- Associate passenger details with assistance requests.
+4. Women's Safety & Co-Passenger Search 🛡️
 
-### 5. Volunteer Support
-- Designed to connect passengers with volunteers.
-- Supports the assistance-request workflow.
+One of the important features of KHOJ is its Women Safety and Companion Search functionality.
 
-### 6. Administrator Management
-- Designed to support user and complaint management.
-- Monitor passenger assistance requests.
+- Passengers can search for other passengers travelling on the same journey.
+- The system identifies co-passengers based on travel date and compartment.
+- Passengers can view available companion details, including their phone numbers.
+- Women travelling alone can find co-passengers to make their journey more comfortable and safer.
 
-### 7. User Authentication
-- User authentication and role-based access.
-- Password security using bcrypt.
+This feature helps passengers connect with fellow travellers rather than travelling completely alone.
 
-## 🛠️ Technology Stack
+5. Lost & Found with Object Detection
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Backend Framework | Django 5.1.6 |
-| Database | SQLite database file included; MySQL schema also provided |
-| Database Connectivity | PyMySQL |
-| Authentication Security | bcrypt |
-| Computer Vision | OpenCV |
-| Deep Learning | PyTorch, Torchvision |
-| Object Detection | Ultralytics YOLO |
-| Data Processing | NumPy, Pandas |
-| Data Visualization | Matplotlib, Seaborn |
+- Passengers submit complaints about lost belongings.
+- Volunteers view the reported complaints.
+- Volunteers upload an image or use a webcam.
+- The integrated object detection model identifies objects.
+- Detected objects are checked against complaint descriptions.
+- When a match is identified, the complaint status can be updated.
+- Email notifications are sent to the respective passenger.
 
-## 🏗️ Project Architecture
+6. Medical Assistance
 
-The project follows a Django-based web application structure.
+- Passengers can request medical help during their journey.
+- Volunteers can view medical assistance requests.
+- Requests contain passenger journey information, including compartment and seat number.
+- Volunteers can visit the passenger and provide assistance.
 
-- **Frontend:** User-facing web interface.
-- **Backend:** Python and Django application logic.
-- **Database:** Stores user, passenger, lost-item complaint, and medical information.
-- **Computer Vision Libraries:** OpenCV and YOLO dependencies are included for image-processing and object-detection capabilities.
+7. Complaint Tracking & Email Notifications
 
-## 📂 Repository Structure
+- Passengers can track complaint progress.
+- Volunteers update complaint status.
+- The system sends email notifications when an item is identified or complaint status is updated.
 
-```text
-khoj-for-railway-passengers/
-│
-├── Data/
-│
-├── Khoj/
-│   └── Django project configuration
-│
-├── KhojApp/
-│   └── Django application
-│
-├── key/
-│
-├── model/
-│   └── Model-related files
-│
-├── testImages/
-│
-├── DatasetLink.txt
-├── README.md
-├── SCREENS.docx
-├── database.txt
-├── db.sqlite3
-├── manage.py
-├── requirements.txt
-└── runServer.bat
-```
+🛠️ Technologies Used
 
-## 🗄️ Database Design
+Component| Technology
+Frontend| HTML, CSS, JavaScript
+Backend| Python
+Web Framework| Flask / Django
+Database| MySQL
+Machine Learning| Pre-trained Object Detection Model
+Image Processing| Image and Webcam Input
+Authentication| BCRYPT
+Notifications| Email Service
+IDE| Visual Studio Code / PyCharm
 
-The provided MySQL schema defines the following tables:
+Note: The project documentation mentions Flask/Django as backend framework options. Confirm the actual framework used in the repository before specifying one as the final implementation.
 
-| Table | Purpose |
-|---|---|
-| users | Stores user details and user roles |
-| addpassenger | Stores passenger journey details |
-| lostcomplaint | Stores lost-item complaint information |
-| medical | Stores medical assistance details |
+🏗️ System Architecture
 
-The `lostcomplaint` table references the `users` table through the username field.
+KHOJ follows a three-tier architecture:
 
-## 🔄 System Workflow
+1. Presentation Layer: HTML, CSS, and JavaScript provide the user interface.
+2. Application Layer: Python handles authentication, complaint management, medical assistance, companion search, object detection, and notifications.
+3. Database Layer: MySQL stores passenger, admin, volunteer, complaint, and assistance information.
 
-1. Passenger accesses the application.
-2. Passenger selects the required assistance category.
-3. Relevant passenger, journey, and complaint details are entered.
-4. The application processes the submitted information.
-5. Complaint information is maintained for further handling.
-6. The assistance workflow supports tracking and resolution.
+🔄 Project Workflow
 
-## 🔐 Security
+1. Passenger registers or logs into the application.
+2. Passenger selects a required service:
+   - Lost & Found
+   - Medical Assistance
+   - Women Safety & Companion Search
+3. The complaint or request is stored in the MySQL database.
+4. Volunteers access the relevant complaints or requests.
+5. For lost items, volunteers use image upload or webcam-based object detection.
+6. The system helps identify matching objects.
+7. Volunteers update the complaint status.
+8. Passengers receive email notifications about relevant updates.
 
-- User authentication.
-- Password hashing using bcrypt.
+🔐 Security Features
+
+- BCRYPT password encryption.
 - Role-based access control.
-- Database-backed user information.
+- Separate dashboards for Admin, Passenger, and Volunteer.
+- Secure login and session handling.
+- Restricted access to role-specific functionalities.
 
-## 🚀 Future Enhancements
+📂 Project Modules
 
-- AI
+KHOJ
+│
+├── Admin Module
+│   ├── Admin Login
+│   ├── Manage Passengers
+│   ├── Manage Volunteers
+│   ├── Generate Tickets
+│   └── Monitor Complaints
+│
+├── Passenger Module
+│   ├── Registration
+│   ├── Login
+│   ├── Lost & Found
+│   ├── Medical Assistance
+│   ├── Women Safety
+│   ├── Companion Search
+│   └── Complaint Tracking
+│
+├── Volunteer Module
+│   ├── Volunteer Login
+│   ├── View Complaints
+│   ├── Medical Assistance Requests
+│   ├── Image Detection
+│   ├── Webcam Detection
+│   └── Update Complaint Status
+│
+├── Database
+│   └── MySQL
+│
+└── Notification System
+    └── Email Notifications
+
+This is a logical module overview, not a verified physical repository folder structure.
+
+⚙️ Installation and Execution
+
+Prerequisites
+
+- Python 3.10
+- MySQL Server
+- Visual Studio Code or PyCharm
+- Google Chrome or Microsoft Edge
+
+Step 1: Clone the Repository
+
+git clone https://github.com/harshithareddy2303/khoj-for-railway-passengers.git
+
+Step 2: Open the Project
+
+cd khoj-for-railway-passengers
+
+Step 3: Install Dependencies
+
+pip install -r requirements.txt
+
+Step 4: Configure MySQL Database
+
+1. Install and start MySQL.
+2. Open the MySQL console.
+3. Copy the SQL commands from "database.txt".
+4. Execute the commands to create the required database and tables.
+
+Step 5: Start the Application
+
+Run:
+
+runServer.bat
+
+Step 6: Open the Application
+
+Visit:
+
+http://127.0.0.1:8000/index.html
+
+Follow the project configuration for any database credentials or environment variables required.
+
+🎯 Advantages
+
+- Combines multiple railway assistance services in one platform.
+- Reduces manual complaint handling.
+- Provides complaint status tracking.
+- Helps passengers recover lost belongings.
+- Supports image and webcam-based object detection.
+- Helps women and solo travellers find co-passengers.
+- Provides a structured medical assistance request system.
+- Improves communication through email notifications.
+- Provides separate access based on user roles.
+
+🔮 Future Enhancements
+
+- Integration with official railway services.
+- Real-time train and PNR information.
+- GPS-based passenger location tracking.
+- Emergency SOS functionality.
+- OTP-based verification for companion connections.
+- In-app messaging between verified co-passengers.
+- Improved AI-based image similarity matching.
+- Mobile application for Android and iOS.
+
+📌 Project Information
+
+Project Name: KHOJ – A Lost & Found and Safety Assistance System for Railway Passengers
+
+Project Type: Web-Based Application
+
+Domain: Web Development, Machine Learning, Railway Passenger Safety
+
+Primary Objective: To provide a centralized digital platform for lost-item recovery, medical assistance, and safer railway journeys.
+
+👩‍💻 Developer
+
+GitHub: "harshithareddy2303" (https://github.com/harshithareddy2303)
+
+Project Repository: "KHOJ – GitHub" (https://github.com/harshithareddy2303/khoj-for-railway-passengers)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
